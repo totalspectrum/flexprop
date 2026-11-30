@@ -1,3 +1,8 @@
+Version 7.8.1
+
+- Make paste on built in terminal send data to serial
+- Fix for earlier binary file fix
+
 Version 7.7.4
 
 - Fixed loading a binary file when no file is open in the IDE
