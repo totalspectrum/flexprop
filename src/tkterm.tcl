@@ -1175,6 +1175,14 @@ proc doTermBindings {} {
 	::TkTerm::term_send "\000"
 	break
     }
+    bind $term <Control-v>	{
+	::TkTerm::term_send "\026"
+	break
+    }
+    bind $term <Control-y>	{
+	::TkTerm::term_send "\031"
+	break
+    }
     bind $term <Control-z> {
 	::TkTerm::force_close_term
 	break
