@@ -1157,6 +1157,7 @@ proc doTermBindings {} {
     bind $term <Meta-KeyPress> {
 	if {"%A" != ""} {
 	    ::TkTerm::term_send "\033%A"
+	    break
 	}
     }
 
@@ -1166,8 +1167,14 @@ proc doTermBindings {} {
 	break
     }
 
-    bind $term <Control-space>	{::TkTerm::term_send "\000"}
-    bind $term <Control-at>	{::TkTerm::term_send "\000"}
+    bind $term <Control-space>	{
+	::TkTerm::term_send "\000"
+	break
+    }
+    bind $term <Control-at>	{
+	::TkTerm::term_send "\000"
+	break
+    }
     bind $term <Control-z> {
 	::TkTerm::force_close_term
 	break
@@ -1181,17 +1188,50 @@ proc doTermBindings {} {
 	break
     }
 
-    bind $term <Up> {::TkTerm::term_send "\033\[A"}
-    bind $term <Down> {::TkTerm::term_send "\033\[B"}
-    bind $term <Right> {::TkTerm::term_send "\033\[C"}
-    bind $term <Left> {::TkTerm::term_send "\033\[D"}
-    bind $term <Control-Up> {::TkTerm::term_send "\033\[1;5A"}
-    bind $term <Control-Down> {::TkTerm::term_send "\033\[1;5B"}
-    bind $term <Control-Right> {::TkTerm::term_send "\033\[1;5C"}
-    bind $term <Control-Left> {::TkTerm::term_send "\033\[1;5D"}
-    bind $term <Home> {::TkTerm::term_send "\033\[H"}
-    bind $term <End> {::TkTerm::term_send "\033\[F"}
-    bind $term <Return> {::TkTerm::term_send "\x0d"}
+    bind $term <Up> {
+	::TkTerm::term_send "\033\[A"
+	break
+    }
+    bind $term <Down> {
+	::TkTerm::term_send "\033\[B"
+	break
+    }
+    bind $term <Right> {
+	::TkTerm::term_send "\033\[C"
+	break
+    }
+    bind $term <Left> {
+	::TkTerm::term_send "\033\[D"
+	break
+    }
+    bind $term <Control-Up> {
+	::TkTerm::term_send "\033\[1;5A"
+	break
+    }
+    bind $term <Control-Down> {
+	::TkTerm::term_send "\033\[1;5B"
+	break
+    }
+    bind $term <Control-Right> {
+	::TkTerm::term_send "\033\[1;5C"
+	break
+    }
+    bind $term <Control-Left> {
+	::TkTerm::term_send "\033\[1;5D"
+	break
+    }
+    bind $term <Home> {
+	::TkTerm::term_send "\033\[H"
+	break
+    }
+    bind $term <End> {
+	::TkTerm::term_send "\033\[F"
+	break
+    }
+    bind $term <Return> {
+	::TkTerm::term_send "\x0d"
+	break
+    }
 
     bind $term <Tab> {
 	::TkTerm::term_send "\t"
@@ -1213,18 +1253,56 @@ proc doTermBindings {} {
 	::TkTerm::term_send "\033\[2~"
 	break
     }
-    bind $term <Prior> {::TkTerm::term_send "\033\[5~"}
-    bind $term <Next> {::TkTerm::term_send "\033\[6~"}
+    bind $term <Prior> {
+	::TkTerm::term_send "\033\[5~"
+	break
+    }
+    bind $term <Next> {
+	::TkTerm::term_send "\033\[6~"
+	break
+    }
 
-    bind $term <F1> {::TkTerm::term_send "\033OP"}
-    bind $term <F2> {::TkTerm::term_send "\033OQ"}
-    bind $term <F3> {::TkTerm::term_send "\033OR"}
-    bind $term <F4> {::TkTerm::term_send "\033OS"}
-    bind $term <F5> {::TkTerm::term_send "\033OT"}
-    bind $term <F6> {::TkTerm::term_send "\033OU"}
-    bind $term <F7> {::TkTerm::term_send "\033OV"}
-    bind $term <F8> {::TkTerm::term_send "\033OW"}
-    bind $term <F9> {::TkTerm::term_send "\033OX"}
+    bind $term <F1> {
+	::TkTerm::term_send "\033OP"
+	break
+    }
+    bind $term <F2> {
+	::TkTerm::term_send "\033OQ"
+	break
+    }
+    bind $term <F3> {
+	::TkTerm::term_send "\033OR"
+	break
+    }
+    bind $term <F4> {
+	::TkTerm::term_send "\033OS"
+	break
+    }
+    bind $term <F5> {
+	::TkTerm::term_send "\033OT"
+	break
+    }
+    bind $term <F6> {
+	::TkTerm::term_send "\033OU"
+	break
+    }
+    bind $term <F7> {
+	::TkTerm::term_send "\033OV"
+	break
+    }
+    bind $term <F8> {
+	::TkTerm::term_send "\033OW"
+	break
+    }
+    bind $term <F9> {
+	::TkTerm::term_send "\033OX"
+	break
+    }
+
+    bind $term <<Paste>> {
+	::TkTerm::term_send [selection get]
+	break
+    }
 }
 
 proc term_timer {} {
