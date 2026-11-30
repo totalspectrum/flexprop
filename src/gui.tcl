@@ -2158,6 +2158,7 @@ proc doCompile {} {
     global curProj
     
     set status 0
+    set BINFILE ""
     clearAllSearchTags
     saveFilesForCompile
     set cmdstr [mapPercent $config(compilecmd)]
